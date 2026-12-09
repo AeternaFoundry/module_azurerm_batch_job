@@ -7,5 +7,15 @@ resource "azurerm_batch_job" "batch_jobs" {
   display_name                  = each.value.display_name
   priority                      = each.value.priority
   task_retry_maximum            = each.value.task_retry_maximum
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
